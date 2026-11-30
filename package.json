@@ -1,6 +1,6 @@
 {
   "name": "@rishabhh/precisenumber",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "",
   "main": "precise-number.js",
   "scripts": {
@@ -9,5 +9,10 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0"
+  }
 }

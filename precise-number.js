@@ -31,7 +31,7 @@ export class PreciseNumber {
         
         const scale1 = 10 ** (num1.exponent - targetExp);                 
         const scale2 = 10 ** (num2.exponent - targetExp);
-        let newBase = 0n;
+        let newBase;
         switch(operation) {                               
             case '+': newBase = (num1.base * BigInt(scale1)) + (num2.base * BigInt(scale2)); break;
             case '-': newBase = (num1.base * BigInt(scale1)) - (num2.base * BigInt(scale2)); break;
@@ -41,21 +41,21 @@ export class PreciseNumber {
                 break;
             case '/': case '÷':
                 if(num2.base === 0n) throw new RangeError('Division by zero');
-                newBase = (num1.base * (10n ** 22)) / num2.base;
+                newBase = (num1.base * (10n ** 22n)) / num2.base;
                 targetExp = num1.exponent - num2.exponent - 22;
                 break;
             default: throw new UnsupportedOperationError(operation);
         }
         
-        const finalValue = resultExp >= 0
-            ? PreciseNumber((newBase) * (10 ** resultExp), 'decimal')
-            : PreciseNumber((newBase) / (10 ** Math.abs(resultExp)), 'decimal');
+        const finalValue = targetExp >= 0
+            ? PreciseNumber((newBase) * (10 ** targetExp), 'decimal')
+            : PreciseNumber((newBase) / (10 ** Math.abs(targetExp)), 'decimal');
 
-return new PreciseNumber(finalValue, 'decimal');
+        return new PreciseNumber(finalValue, 'decimal');
 
     }              
 
-    toString() {                 
+    toString(debug = false) {                 
         if (this.mode === 'decimal') {
             // Reconstruct the exact number as a string without doing floating-point division
             let displayValue;
@@ -82,8 +82,8 @@ return new PreciseNumber(finalValue, 'decimal');
                 Math.abs(this.exponent)
             );
             
-            const prefix = digitalLength > 22 ? "Imprecise: " : "";
-            return `${prefix}${displayValue} (Precise Mode)`;
+            const prefix = digitalLength > 22 && debug ? "Imprecise: " : "";
+            return `${prefix}${displayValue}` + debug ? `(Precise Mode)` : ``;
         }
         
         return `${this.value} (Binary Mode)`;
