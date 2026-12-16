@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rishabh Hariharan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type= "image/png" href="assets/favicon.png">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <nav id="top">
+            <span aria-hidden="true">RH</span>
+            <div id="navigate">
+                <a href="#top" aria-current="page">About</a>
+                <a href="#books">Stories</a>
+                <a href="#maps">Maps</a>
+                <a href="#quizzes">Quizzes</a>
+                <a href="#coding">Code</a>
+                <a href="#ach">Achievements</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section id="about" aria-labelledby="abouth2">
+            <h2 id="abouth2">About Me</h2>
+            <p>
+                I, Rishabh Hariharan, am a 7th-grade student at the Bombay International School.
+
+                I am passionate about technology, writing books and short stories, making maps and making quizzes.
+                I have made a useful JavaScript library (see <a href="#coding">code</a>), many quizzes on platforms like 
+                Teuteuf, a multitude of alternate-timeline and real-world maps and a few in-progress novels and a few short stories.
+            </p>
+        </section>
+        <section id="books"></section>
+        <section id="maps"></section>
+        <section id="quizzes"></section>
+        <section id="coding" aria-labelledby="codeh2">
+            <h2 id="codeh2">Coding</h2>
+            <p>
+                I am extremely passionate about technology and coding. I am currently working on a 
+                <a role="link" aria-disabled="true" title="[IN PROGRESS]">noise monitor project</a> for school.
+
+                I have also created a JavaScript library to help make arithmetic more precise.
+                You can see more of my future projects at 
+                <a 
+                    title="https://github.com/rishabhhariharan25/" href="https://github.com/rishabhhariharan25/"
+                    rel="noopener" aria-disabled="false">
+                    GitHub
+                </a>.
+
+                <div class="cards">
+                    <div class="card" id="JSlib">
+                        <h3>My JavaScript Library</h3>
+                        I have created a library which you can access on
+                        <a title="https://github.com/rishabhhariharan25/PreciseNumber/" href="https://github.com/rishabhhariharan25/PreciseNumber/"
+                            rel="noopener" aria-disabled="false">
+                            GitHub
+                        </a> which can be extremely useful. It is more lightweight than 
+                        <form class="inline"><label>decimal.js</label></form>
+                        or <form class="inline"><label >big.js</label></form>, and uses simple logic to prevent the classic error
+                        that <math><mn>0.1</mn><mo>+</mo><mn>0.2</mn><mo>=</mo><mn>0.30000000000000004</mn></math> instead of 
+                        <math><mn>0.3</mn><mo class="text">.</mo></math>
+                    </div>
+                    <div class="card">
+
+                    </div>
+                </div>
+            </p>
+        </section>
+        <section id="ach"></section>
+        <section id="contact">
+            <h2>Contact Me</h2>
+            <form>
+                <section>
+                    <label for="namein">Your Name: </label>&nbsp;<input type="text" id="namein" placeholder="Enter your name"><br><br>
+
+                    <label for="emailin">Your Email: </label>&nbsp;<input type="email" id="emailin" placeholder="xyz@example.com">
+                </section>
+                <hr>
+                <section>
+                    <label for="comment"><h3>Comment here</h3></label><textarea rows="7" id="comment"></textarea>
+                </section>
+                <input type="submit"> <input type="reset">
+            </form>
+        </section>
+
+        
+    </main>
+    <footer>
+
+    </footer>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<html>
+<style>
+body { margin: 0; padding: 0; font-family: var(--font-sans); }
+.scroll-container {
+  height: 600px;
+  overflow-y: scroll;
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-1);
+  position: relative;
+}
+.content { padding: 2rem; line-height: 1.8; }
+.content p { margin: 0 0 1.5rem 0; color: var(--text-primary); }
+.spoiler-zone {
+  background: var(--bg-warning);
+  padding: 2rem;
+  margin: 2rem 0;
+  border-radius: var(--radius);
+  color: var(--text-warning);
+  font-weight: 500;
+}
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+.modal-overlay.active {
+  display: flex;
+}
+.modal-content {
+  background: var(--surface-2);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.modal-content h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.modal-content p {
+  margin: 0 0 1.5rem 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+.button-group {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+button {
+  padding: 8px 16px;
+  border: 0.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+button:hover {
+  background: var(--surface-1);
+}
+button.primary {
+  background: var(--fill-accent);
+  color: var(--on-accent);
+  border-color: var(--fill-accent);
+}
+button.primary:hover {
+  background: var(--fill-accent);
+  opacity: 0.9;
+}
+</style>
+
+<div class="scroll-container" id="scrollContainer">
+  <div class="content">
+    <p>Scroll down to explore this page. Fair warning: there's spoiler content below a certain point!</p>
+    
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    
+    <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+    
+    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+    
+    <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    
+    <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.</p>
+    
+    <p>Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
+    
+    <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.</p>
+    
+    <div class="spoiler-zone" id="spoilerZone">
+      <p style="margin: 0;">⚠️ MAJOR SPOILER: Darth Vader is Luke's father! The villain was good all along. Also, the dog lives and opens a detective agency in the sequel.</p>
+    </div>
+    
+    <p>More content continues here after the spoiler section. Feel free to keep reading or scroll back up to the top to reconsider!</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="alertModal">
+  <div class="modal-content">
+    <h2>Spoiler Alert!</h2>
+    <p>You're about to enter spoiler territory. Continue at your own risk!</p>
+    <div class="button-group">
+      <button onclick="goToTop()">No Spoilers, Thank You</button>
+      <button class="primary" onclick="dismissAlert()">Continue</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const scrollContainer = document.getElementById('scrollContainer');
+const spoilerZone = document.getElementById('spoilerZone');
+const alertModal = document.getElementById('alertModal');
+let alertShown = false;
+
+scrollContainer.addEventListener('scroll', function() {
+  const spoilerRect = spoilerZone.getBoundingClientRect();
+  const containerRect = scrollContainer.getBoundingClientRect();
+  
+  // Check if the spoiler zone is entering the viewport
+  const spoilerInView = spoilerRect.top < containerRect.bottom && spoilerRect.bottom > containerRect.top;
+  
+  // Show alert only once when spoiler comes into view
+  if (spoilerInView && !alertShown) {
+    alertShown = true;
+    alertModal.classList.add('active');
+  }
+});
+
+function goToTop() {
+  alertShown = false;
+  alertModal.classList.remove('active');
+  scrollContainer.scrollTop = 0;
+}
+
+function dismissAlert() {
+  alertModal.classList.remove('active');
+}
+</script>
+</html>
