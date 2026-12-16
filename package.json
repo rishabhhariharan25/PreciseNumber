@@ -4,8 +4,13 @@
   "type": "module",
   "main": "precise-number.js",
   "types": "precise-number.d.ts",
+  "files": [
+    "precise-number.js",
+    "precise-number.d.ts"
+  ],
   "scripts": {
     "types": "npx -p typescript tsc precise-number.js --declaration --allowJs --emitDeclarationOnly --module esnext --target esnext",
-    "release": "npm run types && git add precise-number.d.ts && npm version patch && git push && git push --tags && npm publish && gh release create v$(node -p \"require('./package.json').version\") --generate-notes"
+    "version": "npm run types && git add precise-number.d.ts",
+    "release": "npm version patch && git push && git push --tags && npm publish && gh release create v$(node -p \"require('./package.json').version\") --generate-notes"
   }
 }
