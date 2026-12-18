@@ -4,7 +4,7 @@ A small JavaScript library which people can just import via npm or Git to make p
 [![NPM supported](https://img.shields.io/badge/NPM-Supported-green?labelColor=white&logo=npm&logoColor=CB3837)](https://www.npmjs.com/package/@rishabhh/precisenumber)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES11%2B-green?labelColor=blue&logo=javascript)
 ![MIT License](https://img.shields.io/github/license/rishabhhariharan25/PreciseNumber?labelColor=black&logo=github)
-![Tiny](https://img.shields.io/bundlephobia/minzip/precisenumber?labelColor=blue)
+![Less than 1 KB](https://img.shields.io/badge/Size-%3c1%20KB-green?labelcolor=orange)
 ![Zero dependencies](https://img.shields.io/badge/Dependencies-0-green?labelColor=blue)
 ![Last commit](https://img.shields.io/github/last-commit/rishabhhariharan25/PreciseNumber?labelColor=purple&logo=github)
 
