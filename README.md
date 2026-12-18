@@ -8,6 +8,10 @@ A small JavaScript library which people can just import via npm or Git to make p
 ![Zero dependencies](https://img.shields.io/badge/Dependencies-0-green?labelColor=blue)
 ![Last commit](https://img.shields.io/github/last-commit/rishabhhariharan25/PreciseNumber?labelColor=purple&logo=github)
 
+***Perfect for:***
+- websites and backends with complex decimal arithmetic
+- completely avoiding errors (like the classic <code><math><mn>0.1</mn><mo>+</mo><mn>0.2</mn><mo>=</mo><mn>0.30000000000000004</math></code> error)
+
 ## Installation
 Choose the installation method that matches your project setup:
 
@@ -82,6 +86,8 @@ It has three parts.
 ### preciseCalc(other, operation)
 **The calculator.** It can make accurate decimal calculations.
 `PreciseNumber(0.1, "decimal").preciseCalc(PreciseNumber(0.2, "decimal"), '+');` returns $0.3$ rather than $0.30000000000000004$.
+
+We have also added .add(), .sub(), .mul() and .div() as easier chainable methods which do not require the operation argument and are shorter to type.
 
 ### toString()
 Converts a number to a string. If it is a calculation involving numbers more than 22 decimal places apart after the point, an Imprecise flag is added to the start as calculations may not fit in at that point due to JS limitations.

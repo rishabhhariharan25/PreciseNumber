@@ -50,13 +50,14 @@ export class PreciseNumber {
     /**
      * Performs arithmetic between this `PreciseNumber` and another instance.
      *
-     * @param {PreciseNumber} other - The second operand.
+     * @param {PreciseNumber | number | string} other - The second operand.
      * @param {MathOperation} operation - Operator (`'+'`, `'-'`, `'*'`, `'×'`, `'/'`, `'÷'`).
      * @returns {PreciseNumber} A new `PreciseNumber` containing the result.
      * @throws {UnsupportedOperationError} If `operation` is not supported.
      * @throws {RangeError} If dividing by zero in decimal mode.
      */
-    preciseCalc(other, operation) {                 
+    preciseCalc(other, operation) { 
+        if(typeof other === "number" || typeof other === "string") { other=new PreciseNumber(other);}                
         if (this.mode === 'binary' && other.mode === 'binary') {                 
             if (operation === '+') return new PreciseNumber(Number(this.value) + Number(other.value), 'binary'); 
             else if (operation === '-') return new PreciseNumber(Number(this.value) - Number(other.value), 'binary');
@@ -73,8 +74,8 @@ export class PreciseNumber {
         const base2 = num2.base ?? 0n;
 
         let targetExp = Math.min(exp1, exp2);                        
-        const scale1 = 10 ** (exp1 - targetExp);                 
-        const scale2 = 10 ** (exp2 - targetExp);
+        const scale1 = 10n ** BigInt(exp1 - targetExp);                 
+        const scale2 = 10n ** BigInt(exp2 - targetExp);
         /** @type {bigint} */
         let newBase;
         switch(operation) {                               
@@ -95,7 +96,28 @@ export class PreciseNumber {
         result.base = newBase;
         result.exponent = targetExp;
         return result;
-    }              
+    }   
+    
+    /**
+     * @param {PreciseNumber | number | string} addend
+     * @returns {PreciseNumber}
+     */
+    add(addend) {return(this.preciseCalc(addend, '+'));}
+    /**
+     * @param {PreciseNumber | number | string} subtrahend
+     * @returns {PreciseNumber}
+     */
+    sub(subtrahend){return(this.preciseCalc(subtrahend, '-'))}
+    /**
+     * @param {PreciseNumber | number | string} factor
+     * @returns {PreciseNumber}
+     */
+    mul(factor) {return(this.preciseCalc(factor, '*'));}
+    /**
+     * @param {PreciseNumber | number | string} divisor
+     * @returns {PreciseNumber}
+     */
+    div(divisor){return(this.preciseCalc(divisor, '/'));}
 
     /**
      * Formats the number as a string without floating-point rounding artifacts.
