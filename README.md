@@ -1,8 +1,8 @@
 # PreciseNumber
 A small JavaScript library which people can just import via npm or Git to make precise decimal calculations ideally up to 22 places without binary recurring fractions.
 
-![NPM supported](https://shields.io/badge/NPM%20Fully%20Supported-All%20versions%20installable-green?labelColor=blue&logo=npm&logoColor=CB3837)
-![JavaScript](https://shields.io/badge/JavaScript-Perfect%20for%20websites%20and%20backends%20with%20advanced%20math-green?labelColor=blue&logo=javascript)
+![NPM supported](https://img.shields.io/badge/npm-supported-green?labelColor=blue&logo=npm&logoColor=CB3837)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-green?labelColor=blue&logo=javascript)
 
 ## Installation
 Choose the installation method that matches your project setup:
