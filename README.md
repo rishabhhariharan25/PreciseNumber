@@ -3,7 +3,7 @@ A small JavaScript library which people can just import via npm or Git to make p
 
 ![NPM supported](https://img.shields.io/badge/npm-supported-green?labelColor=blue&logo=npm&logoColor=CB3837)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-green?labelColor=blue&logo=javascript)
-![Last commit](https://img.shields.io/github/last-commit/rishabhhariharan25/PreciseNumber?labelColor=blue&logo=github)
+![Last commit](https://img.shields.io/github/last-commit/rishabhhariharan25/PreciseNumber?labelColor=purple&logo=github)
 
 ## Installation
 Choose the installation method that matches your project setup:
