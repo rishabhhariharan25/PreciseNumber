@@ -33,13 +33,33 @@ export declare class PreciseNumber {
     /**
      * Performs arithmetic between this `PreciseNumber` and another instance.
      *
-     * @param {PreciseNumber} other - The second operand.
+     * @param {PreciseNumber | number | string} other - The second operand.
      * @param {MathOperation} operation - Operator (`'+'`, `'-'`, `'*'`, `'×'`, `'/'`, `'÷'`).
      * @returns {PreciseNumber} A new `PreciseNumber` containing the result.
      * @throws {UnsupportedOperationError} If `operation` is not supported.
      * @throws {RangeError} If dividing by zero in decimal mode.
      */
-    preciseCalc(other: PreciseNumber, operation: MathOperation): PreciseNumber;
+    preciseCalc(other: PreciseNumber | number | string, operation: MathOperation): PreciseNumber;
+    /**
+     * @param {PreciseNumber | number | string} addend
+     * @returns {PreciseNumber}
+     */
+    add(addend: PreciseNumber | number | string): PreciseNumber;
+    /**
+     * @param {PreciseNumber | number | string} subtrahend
+     * @returns {PreciseNumber}
+     */
+    sub(subtrahend: PreciseNumber | number | string): PreciseNumber;
+    /**
+     * @param {PreciseNumber | number | string} factor
+     * @returns {PreciseNumber}
+     */
+    mul(factor: PreciseNumber | number | string): PreciseNumber;
+    /**
+     * @param {PreciseNumber | number | string} divisor
+     * @returns {PreciseNumber}
+     */
+    div(divisor: PreciseNumber | number | string): PreciseNumber;
     /**
      * Formats the number as a string without floating-point rounding artifacts.
      *
